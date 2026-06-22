@@ -1,0 +1,18 @@
+{
+  "seed_urls": [
+    "https://mdnf.qq.com/",
+    "https://mdnf.qq.com/web202405/index.html",
+    "https://mdnf.qq.com/act/a20240521match_m/index.html",
+    "https://mdnf.qq.com/cp/a20240409supply/index.html",
+    "https://mdnf.qq.com/cp/a20241122dnf/indexm.html"
+  ],
+  "allowed_domains": [
+    "mdnf.qq.com"
+  ],
+  "output_dir": "/Users/lianghaiyu/Desktop/大模型实习/GroundingDINO-main/dnf-rag/data-1",
+  "max_pages": 200,
+  "crawled_count": 181,
+  "saved_count": 42,
+  "failed_count": 56,
+  "finished_at": "2026-05-22 17:27:39"
+}

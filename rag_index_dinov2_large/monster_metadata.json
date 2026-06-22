@@ -1,0 +1,32 @@
+[
+  {
+    "id": 0,
+    "monster_name": "gebulin",
+    "image_path": "data/guawu/gebulin/gebulin01.png"
+  },
+  {
+    "id": 1,
+    "monster_name": "gebulin",
+    "image_path": "data/guawu/gebulin/gebulin02.png"
+  },
+  {
+    "id": 2,
+    "monster_name": "gebulin",
+    "image_path": "data/guawu/gebulin/gebulin03.png"
+  },
+  {
+    "id": 3,
+    "monster_name": "killbug",
+    "image_path": "data/guawu/killbug/killbug.png"
+  },
+  {
+    "id": 4,
+    "monster_name": "maoyao",
+    "image_path": "data/guawu/maoyao/maoyao.png"
+  },
+  {
+    "id": 5,
+    "monster_name": "niutouguai",
+    "image_path": "data/guawu/niutouguai/niutouguai.png"
+  }
+]

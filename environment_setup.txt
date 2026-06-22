@@ -1,0 +1,176 @@
+============================================================
+DNF 多模态 SFT 数据生成项目 — 环境配置说明
+============================================================
+
+一、Python 版本
+------------------------------------------------------------
+Python 3.9.6（建议 3.9+）
+
+
+二、创建虚拟环境
+------------------------------------------------------------
+cd /path/to/GroundingDINO-main
+python3 -m venv .venv
+source .venv/bin/activate
+
+
+三、安装依赖（按顺序）
+------------------------------------------------------------
+
+# 1. PyTorch（CPU 版本，macOS）
+pip install torch==2.8.0 torchvision==0.23.0
+
+# 如果是 Linux + CUDA，请用：
+# pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu121
+
+# 2. GroundingDINO 核心依赖
+pip install addict yapf timm==1.0.27
+
+# 3. 视觉处理
+pip install opencv-python==4.13.0.92 Pillow==11.3.0 numpy==2.0.2
+pip install matplotlib scipy
+
+# 4. HuggingFace（DINOv2 模型加载）
+pip install transformers==4.57.6 huggingface_hub safetensors
+
+# 5. FAISS（视觉检索）
+pip install faiss-cpu==1.13.0
+
+# 6. OCR（技能冷却 + HP/MP 读取）
+pip install rapidocr-onnxruntime==1.4.4 onnxruntime==1.19.2
+pip install pyclipper shapely
+
+# 7. DeepSeek API 调用
+pip install openai==2.36.0
+
+# 8. COCO 评估工具（GroundingDINO 需要）
+pip install pycocotools
+
+# 9. 其他工具
+pip install supervision==0.28.0 PyYAML tqdm requests
+
+
+四、一键安装（推荐）
+------------------------------------------------------------
+pip install -r requirements_full.txt
+
+requirements_full.txt 内容如下：
+
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.6
+huggingface_hub
+safetensors
+timm==1.0.27
+addict
+yapf
+numpy==2.0.2
+opencv-python==4.13.0.92
+Pillow==11.3.0
+matplotlib
+scipy
+faiss-cpu==1.13.0
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.19.2
+pyclipper
+shapely
+openai==2.36.0
+pycocotools
+supervision==0.28.0
+PyYAML
+tqdm
+requests
+
+
+五、模型权重下载
+------------------------------------------------------------
+
+# 1. GroundingDINO SwinT 权重（放到 weights/ 目录）
+# 下载地址：https://github.com/IDEA-Research/GroundingDINO
+mkdir -p weights
+# 文件：weights/groundingdino_swint_ogc.pth
+
+# 2. DINOv2（首次运行时自动从 HuggingFace 下载）
+# 模型名：facebook/dinov2-small
+# 缓存位置：~/.cache/huggingface/
+
+
+六、环境变量
+------------------------------------------------------------
+
+# DeepSeek API 密钥（必须设置）
+export DEEPSEEK_API_KEY="你的密钥"
+
+# macOS OpenMP 兼容性（已在代码中自动设置，通常不需要手动）
+export KMP_DUPLICATE_LIB_OK=TRUE
+
+
+七、项目目录结构
+------------------------------------------------------------
+
+GroundingDINO-main/
+├── groundingdino/              # GroundingDINO 模型代码
+├── demo/                       # 推理脚本
+├── weights/                    # 模型权重
+│   └── groundingdino_swint_ogc.pth
+├── rag/                        # RAG 模块（视觉检索 + KB + LLM）
+├── skill_reader/               # 技能冷却读取模块
+├── player_state_reader/        # HP/MP 玩家状态读取模块
+├── sft_generator/              # SFT 数据生成管线
+├── sliding_window_rag/         # 滑窗检测方案（备选）
+├── rag_index_dinov2/           # FAISS 视觉索引
+├── data/
+│   ├── dnf-PIC/               # 游戏截图（输入）
+│   ├── dnf-RUL/               # 玩法知识文档
+│   ├── dnf-JSON/              # 生成的训练数据（输出）
+│   ├── skill/                 # 技能 ROI 配置
+│   ├── player/                # HP/MP ROI 配置
+│   ├── monster_kb/            # 怪物知识库 JSON
+│   └── guawu/                 # 怪物视觉样本图库
+├── extract_image_info.py       # 批量提取图片信息
+├── extract_player_state.py     # 批量提取 HP/MP
+├── detect_and_retrieve_demo.py # 怪物检测端到端 demo
+├── read_skill_state.py         # 技能状态读取
+├── dnf_assistant.py            # 一键端到端助手
+├── build_monster_visual_index.py # 构建 FAISS 索引
+├── test_dino_detect.py         # GroundingDINO 检测测试
+├── test_deepseek_api.py        # API 连通性测试
+└── requirements_full.txt       # 完整依赖列表
+
+
+八、验证安装
+------------------------------------------------------------
+
+# 验证 PyTorch
+python -c "import torch; print(torch.__version__)"
+
+# 验证 transformers + DINOv2
+python -c "from transformers import AutoModel; print('OK')"
+
+# 验证 FAISS
+python -c "import faiss; print('faiss OK')"
+
+# 验证 OCR
+python -c "from rapidocr_onnxruntime import RapidOCR; print('OCR OK')"
+
+# 验证 OpenAI SDK
+python -c "from openai import OpenAI; print('OpenAI OK')"
+
+# 验证 API 连通性
+python test_deepseek_api.py
+
+
+九、常见问题
+------------------------------------------------------------
+
+Q: macOS 报 OMP: Error #15
+A: 代码已自动设置 KMP_DUPLICATE_LIB_OK=TRUE，正常不会出现
+
+Q: GroundingDINO 报 "Failed to load custom C++ ops"
+A: 正常现象，CPU 模式下不影响功能，只是速度稍慢
+
+Q: DINOv2 首次加载很慢
+A: 首次需要从 HuggingFace 下载模型（约 90MB），之后走缓存
+
+Q: deepseek-v4-pro 超时
+A: 可能是服务端高峰期，换 deepseek-v4-flash 或稍后重试

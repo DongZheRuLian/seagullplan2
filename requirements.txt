@@ -1,0 +1,13 @@
+torch
+torchvision
+transformers
+addict
+yapf
+timm
+numpy
+opencv-python
+supervision>=0.22.0
+pycocotools
+faiss-cpu
+Pillow
+openai>=1.0
